@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comfyui-apzmedia-qwen-tts"
+version = "1.0.0"
+description = "ComfyUI nodes for Qwen3-TTS: voice design, voice library, segmented generation"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "qwen-tts>=0.1.0",
+    "transformers>=4.37.0",
+    "soundfile>=0.12.0",
+    "numpy>=1.24.0,<2.0.0",
+]
+
+[project.urls]
+Repository = "https://github.com/APZmedia/comfyui-apzmedia-qwen-tts"
+
+[tool.setuptools.packages.find]
+include = ["comfyui_apzmedia_qwen_tts*"]
+
+[tool.comfy]
+PublisherId = "APZmedia"
+DisplayName = "APZmedia Qwen TTS Nodes"
+Icon = ""
+Models = []
