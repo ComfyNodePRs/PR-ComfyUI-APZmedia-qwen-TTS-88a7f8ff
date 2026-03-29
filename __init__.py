@@ -9,6 +9,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+# ComfyUI adds custom_nodes/ to sys.path, not this folder.
+# Insert our own directory so 'comfyui_apzmedia_qwen_tts' is importable.
+_here = str(Path(__file__).parent)
+if _here not in sys.path:
+    sys.path.insert(0, _here)
+
 _REQ_FILE = Path(__file__).parent / "requirements.txt"
 _SENTINEL_PACKAGES = ["qwen_tts", "soundfile", "transformers"]
 
