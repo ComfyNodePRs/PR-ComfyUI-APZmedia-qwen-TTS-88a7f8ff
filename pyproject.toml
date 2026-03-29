@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/APZmedia/comfyui-apzmedia-qwen-tts"
+Repository = "https://github.com/APZmedia/ComfyUI-APZmedia-qwen-TTS"
 
 [tool.setuptools.packages.find]
 include = ["comfyui_apzmedia_qwen_tts*"]

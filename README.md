@@ -17,7 +17,7 @@ ComfyUI custom nodes for **Qwen3-TTS**: voice design, reusable voice library, vo
 
 ```bash
 cd /path/to/ComfyUI/custom_nodes
-git clone https://github.com/APZmedia/comfyui-apzmedia-qwen-tts
+git clone https://github.com/APZmedia/ComfyUI-APZmedia-qwen-TTS
 cd comfyui-apzmedia-qwen-tts
 pip install -r requirements.txt
 ```
