@@ -1,9 +1,38 @@
+# Planning (local only)
 .planning/
+
+# Claude Code local settings
+.claude/
+
+# Python cache
 __pycache__/
 *.py[cod]
 *$py.class
+*.pyo
+
+# Test cache
 .pytest_cache/
+.hypothesis/
+
+# Distribution / packaging
 *.egg-info/
 dist/
 build/
 .eggs/
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
