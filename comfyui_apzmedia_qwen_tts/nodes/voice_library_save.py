@@ -6,7 +6,7 @@ from pathlib import Path
 
 from ..lib import audio_utils
 from ..lib.library_io import save_voice_library_entry
-from ..types import AUDIO
+from ..types import AUDIO, VOICE_PROMPT
 
 
 class APZmedia_VoiceLibrarySave:
@@ -15,26 +15,40 @@ class APZmedia_VoiceLibrarySave:
         return {
             "required": {
                 "audio": (AUDIO,),
-                "name": ("STRING", {"default": "my_voice"}),
-                "description": (
+                "name": (
                     "STRING",
-                    {"multiline": True, "default": "Voice notes for this entry."},
-                ),
-                "ref_text": (
-                    "STRING",
-                    {
-                        "multiline": True,
-                        "default": "Transcript of the reference audio (used when loading for clone).",
-                    },
+                    {"default": "my_voice", "tooltip": "Subfolder name for this voice in the library."},
                 ),
                 "library_path": (
                     "STRING",
                     {
                         "default": "",
-                        "tooltip": "Absolute folder for the voice library. Empty uses ComfyUI output.",
+                        "tooltip": "Absolute folder for the voice library. Empty uses ComfyUI output/apzmedia_voice_library.",
                     },
                 ),
-            }
+            },
+            "optional": {
+                "voice_prompt": (
+                    VOICE_PROMPT,
+                    {"tooltip": "Speaker embedding from Voice Design. Stored so it can be cached — not serialized to disk (WAV is the durable format)."},
+                ),
+                "ref_text": (
+                    "STRING",
+                    {
+                        "multiline": True,
+                        "default": "",
+                        "tooltip": "Transcript of the reference audio. Wire from Voice Design's reference_text output.",
+                    },
+                ),
+                "description": (
+                    "STRING",
+                    {
+                        "multiline": True,
+                        "default": "",
+                        "tooltip": "Human-readable notes. Wire from Voice Design's voice_description output to auto-populate.",
+                    },
+                ),
+            },
         }
 
     RETURN_TYPES = ()
@@ -46,9 +60,10 @@ class APZmedia_VoiceLibrarySave:
         self,
         audio: dict,
         name: str,
-        description: str,
-        ref_text: str,
         library_path: str,
+        voice_prompt=None,
+        ref_text: str = "",
+        description: str = "",
     ):
         import folder_paths
 
@@ -60,9 +75,9 @@ class APZmedia_VoiceLibrarySave:
         save_voice_library_entry(
             path,
             name=name,
-            description=description,
+            description=description or "",
             sample_rate=sr,
-            ref_text=ref_text,
+            ref_text=ref_text or "",
             wav_float32_mono=mono,
         )
         return ()
